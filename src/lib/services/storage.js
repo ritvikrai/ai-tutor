@@ -89,7 +89,10 @@ export async function updateProgress(subject, topic, score) {
   // Calculate averages
   const allScores = topicData.attempts.map(a => a.score);
   topicData.avgScore = allScores.reduce((a, b) => a + b, 0) / allScores.length;
-  
+
+  const topicScores = Object.values(data.subjects[subject].topics).map(t => t.avgScore);
+  data.subjects[subject].avgScore = topicScores.reduce((a, b) => a + b, 0) / topicScores.length;
+
   data.totalQuizzes++;
   
   await fs.writeFile(PROGRESS_FILE, JSON.stringify(data, null, 2));
